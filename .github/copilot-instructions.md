@@ -7,6 +7,8 @@ GolfStatistics is a C#/.NET Windows desktop application with a WinUI 3 user inte
 - The user's preferred working folder is `F:\Utveckling\GolfStatistics` for single-task work.
 - If tasks need to run concurrently, keep their changes isolated; once work is complete and approved, integrate or merge the approved changes into the user's preferred folder.
 - Always respect the workspace and branch assigned to the current session. In an isolated worktree session, do not bypass that isolation by writing directly to the main checkout.
+- Commit each completed, coherent change so the history clearly shows what changed and makes individual changes easy to inspect or revert. When a request contains multiple distinct changes, make a separate commit for each step when practical; otherwise, use a single commit for the related work.
+- Never rewrite existing commit history (including amending, rebasing, or squashing commits) unless the user explicitly asks you to.
 
 ## Spreadsheet source and synchronization
 
