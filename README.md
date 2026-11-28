@@ -20,11 +20,11 @@ Press **F5** to build and launch the app with the debugger. The project is unpac
 
 ## Current functionality
 
-**Current status:** The app is a proof of concept. It currently reads one cell from a Google Sheets workbook; broader golf-data collection and statistics are not implemented yet.
+**Current status:** The app is a proof of concept. It reads a round sheet using the cell mappings in the workbook's `SheetInfo` sheet and displays scalar fields with repeated hole data in a scrollable table; broader golf-data collection and statistics are not implemented yet.
 
-On launch, the app displays the locally cached value of `SheetInfo!B1` from the 2016 workbook, if one is available. Select **Retrieve from Google** to sign in and fetch the latest value. Access is read-only and limited to Google Sheets. An empty or unavailable cell is reported as a retrieval failure.
+The app currently loads the `NN 1` round from the 2016 workbook. On launch, it displays the latest locally saved download, if one is available. Select **Retrieve from Google** to sign in and fetch the round. The app reads `SheetInfo!A:B` to find each field's cell or range, then fetches the mapped ranges from the selected round sheet while preserving blank cells so hole values stay aligned. Round data appears in a dark-headed table with high-contrast body cells; the window adjusts to the table width and is 1300 pixels tall. Access is read-only and limited to Google Sheets. Each retrieval is saved as a separate JSON snapshot under `%LOCALAPPDATA%\GolfStatistics`; previous downloads are retained. Earlier snapshots that omitted blank row positions are not displayed, so retrieve the round again to create an aligned snapshot.
 
-The OAuth token, cached cell value, and remembered client-secrets path are stored under `%LOCALAPPDATA%\GolfStatistics` (including the `oauth` subdirectory for the token). The cached value can be displayed without signing in or network access.
+The OAuth token, downloaded round snapshots, and remembered client-secrets path are stored under `%LOCALAPPDATA%\GolfStatistics` (including the `oauth` subdirectory for the token). The latest downloaded round can be displayed without signing in or network access.
 
 ## Google Sheets setup
 
