@@ -3,8 +3,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="GolfStatistics">
-    <Grid Padding="24" RowSpacing="16">
+    <Grid
+        x:Name="RootGrid"
+        Padding="24"
+        RowSpacing="12"
+        Loaded="RootGrid_Loaded">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
@@ -12,28 +17,40 @@
         </Grid.RowDefinitions>
 
         <TextBlock
-            Text="2016 workbook - SheetInfo!B1"
+            x:Name="TitleTextBlock"
             FontSize="18"
             FontWeight="SemiBold" />
 
         <TextBox
-            x:Name="CellValueTextBox"
+            x:Name="SummaryTextBox"
             Grid.Row="1"
             AcceptsReturn="True"
             IsReadOnly="True"
             TextWrapping="Wrap"
-            ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            MinHeight="90" />
+
+        <ScrollViewer
+            Grid.Row="2"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
+            <Grid
+                x:Name="RoundDataGrid"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                SizeChanged="RoundDataGrid_SizeChanged" />
+        </ScrollViewer>
 
         <Button
             x:Name="RetrieveButton"
-            Grid.Row="2"
+            Grid.Row="3"
             HorizontalAlignment="Left"
             Click="RetrieveButton_Click"
             Content="Retrieve from Google" />
 
         <TextBlock
             x:Name="StatusTextBlock"
-            Grid.Row="3"
+            Grid.Row="4"
             TextWrapping="Wrap" />
     </Grid>
 </Window>
