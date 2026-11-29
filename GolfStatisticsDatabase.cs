@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using System.Globalization;
+using SQLitePCL;
 
 namespace GolfStatistics;
 
@@ -24,6 +25,7 @@ internal sealed class GolfStatisticsDatabase
 
     public GolfStatisticsDatabase(string databasePath)
     {
+        Batteries_V2.Init();
         var directory = Path.GetDirectoryName(databasePath)
             ?? throw new ArgumentException("The database path must have a parent directory.", nameof(databasePath));
         Directory.CreateDirectory(directory);
