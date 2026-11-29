@@ -31,6 +31,7 @@
             MinHeight="90" />
 
         <ScrollViewer
+            x:Name="RoundDataScrollViewer"
             Grid.Row="2"
             HorizontalScrollBarVisibility="Auto"
             VerticalScrollBarVisibility="Auto">
