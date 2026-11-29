@@ -17,6 +17,9 @@ dotnet build .\GolfStatistics.csproj
 ```
 
 Press **F5** to build and launch the app with the debugger. The project is unpackaged and restores the Windows App SDK through NuGet.
+The WinUI XAML compiler generates the `MainWindow` controls and `InitializeComponent` during a build;
+a design-time-only partial declaration keeps Roslyn editor diagnostics aware of those members before
+that generated code is available.
 
 Run the database and spreadsheet-parsing tests from the repository root with:
 
