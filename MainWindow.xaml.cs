@@ -60,11 +60,8 @@ public sealed partial class MainWindow : Window
 
         Grid.SetRow(TitleTextBlock, 0);
         Grid.SetRow(SummaryTextBox, 5);
-        Grid.SetRow(RetrieveButton, 3);
         Grid.SetRow(StatusTextBlock, 7);
-        var tableScrollViewer = RoundDataGrid.Parent as ScrollViewer
-            ?? throw new InvalidOperationException("The round table is not hosted in a ScrollViewer.");
-        Grid.SetRow(tableScrollViewer, 6);
+        Grid.SetRow(RoundDataScrollViewer, 6);
 
         _workbookLinkTextBox.PlaceholderText = "Paste a Google Sheets link or spreadsheet ID";
         var addWorkbookButton = new Button { Content = "Add workbook" };
@@ -105,6 +102,7 @@ public sealed partial class MainWindow : Window
             Orientation = Orientation.Horizontal,
             Spacing = 8
         };
+        RootGrid.Children.Remove(RetrieveButton);
         importControls.Children.Add(RetrieveButton);
         importControls.Children.Add(_cancelImportButton);
         importControls.Children.Add(_importProgressBar);
